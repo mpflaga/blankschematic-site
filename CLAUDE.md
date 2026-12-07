@@ -25,7 +25,7 @@ Hugo static site deployed on Cloudflare Pages from a private GitHub repo.
 - `status: complete` — fully published
 - `status: ongoing` — living projects that are always evolving (e.g. HA setup overview); shown in blue
 - Current drafts: none
-- Current in-progress: `mega-calculator-micropython.md`, `furnace-monitor.md` (LED blink-code decoding not implemented; pressure/filter-loading system is done)
+- Current in-progress: `mega-calculator-micropython.md`, `furnace-monitor.md` (blink-code decoding is off the table — the captured blink was the comm-bus indicator, not a fault code; still need to confirm LED1 stays steady-on outside Test Mode; pressure/filter-loading system is done)
 - When ready: change status to `complete`
 
 ### Project Link Buttons

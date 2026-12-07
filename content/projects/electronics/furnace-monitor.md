@@ -225,7 +225,21 @@ A few details that don't fall out of the config at a glance:
   control board is steady-on during normal operation, so a fixed brightness
   cutoff can't tell "normal" from "blinking." Instead the firmware tracks a
   slow EMA baseline (α = 0.01, ~5 s time constant) and fires a binary sensor
-  when the raw reading deviates more than 0.15 V from it.
+  when the raw reading deviates more than 0.15 V from it. Whether "steady-on"
+  holds during every normal heat/cool call, or only outside Test Mode, is
+  still being confirmed — see [Not done yet](#not-done-yet).
+- **The blink isn't a fault code.** A Test Mode blink (short flash, ~1.3 s
+  pause, long flash, ~2.8 s pause, repeating) was traced with frame-by-frame
+  video instead of just the CdS trace, which ruled out it being a merged
+  pair of fast flashes standing in for a 2-digit count code. The board's
+  silkscreen next to LED1/LED2 reads "COMM STATION CODE" — these LEDs
+  report the Infinity-series communicating-thermostat bus search, a
+  separate 2-wire digital link that the legacy R/W/G/Y wiring to the T6 Pro
+  never touches. With no comm-bus accessory present, the board reports "none
+  found" the same way whether the T6 Pro is connected or not. Carrier/Bryant
+  fault codes are otherwise count-based (N short flashes for the tens digit,
+  pause, M short flashes for the ones digit, longer pause, repeat) — nothing
+  here was ever going to decode to a 2-digit fault code.
 - **Log-scale graphing.** On a linear axis, the low-speed plateau and its
   drift get squashed against the high-speed peaks. A log-scale axis spaces
   off/low/high evenly so drift at any speed is visible.
@@ -239,10 +253,22 @@ A few details that don't fall out of the config at a glance:
 
 ## Not done yet
 
-- **Blink-code decoding.** The CdS baseline-deviation detector reports *that*
-  the LED is blinking, but not the actual Carrier fault code. That decoding
-  isn't implemented, and the 0.15 V deviation threshold hasn't been tuned or
-  validated against a known blink code yet.
+- **Confirm steady-on holds outside Test Mode.** The one blink pattern
+  captured so far turned out to be the comm-bus "searching for a
+  communicating thermostat" indicator, which only appears to have been
+  observed during Test Mode. Still need to watch LED1 through a normal,
+  non-Test-Mode heat call to confirm it stays steady-on the rest of the
+  time — if it doesn't, the baseline-deviation detector's "steady-on is
+  normal" assumption is wrong, and the slow EMA baseline could adapt around
+  a constantly-blinking LED and mask a real fault.
+- **Blink-code decoding is off the table for now.** The CdS baseline-
+  deviation detector reports *that* LED1 deviates from its baseline, which
+  is enough to trigger a "something changed, go check" notification without
+  decoding anything. But decoding an actual Carrier fault code (count-based:
+  N flashes, pause, M flashes, longer pause) isn't implemented, and hasn't
+  been validated against a real fault — the one pattern captured and
+  measured in detail so far turned out to be the benign comm-bus search
+  indicator, not a fault code.
 - **A cooling-season data set.** All the pressure figures above, including
   the high-speed baseline, are from heating calls. The AC runs the blower at
   a different speed than a heat call does, so that baseline doesn't actually

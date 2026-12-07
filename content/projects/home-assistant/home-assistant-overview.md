@@ -5,12 +5,12 @@ categories: [home-assistant]
 tags: [esphome, zigbee, raspberry-pi, automation, cloudflare, mqtt, shelly, sonoff, zha, floorplan]
 cover: /images/projects/home-assistant-overview.png
 status: ongoing
-summary: "A look inside a fully local, cloud-free Home Assistant installation: 1,900 entities, 66 automations, 20 rooms, and a Raspberry Pi 4 running the whole house."
+summary: "A look inside a fully local, cloud-free Home Assistant installation: nearly 2,000 entities, 92 automations, 20 rooms, and a Raspberry Pi 4 running the whole house."
 ---
 
 Home Assistant is one of those projects that starts small, maybe one smart bulb and a curious afternoon, and gradually becomes the connective tissue of your entire house. This is a look at what's running in mine: what works, what was fun to build, and what actually gets used every day.
 
-The short version: a Raspberry Pi 4 running Home Assistant OS, about 1,900 entities, 20 rooms, 66 automations, and 53 devices communicating over WiFi, Ethernet, and a PoE Zigbee coordinator.
+The short version: a Raspberry Pi 4 running Home Assistant OS, nearly 2,000 entities, 20 rooms, 92 automations, and 53 devices communicating over WiFi, Ethernet, and a PoE Zigbee coordinator.
 
 ## The Foundation
 
@@ -20,10 +20,10 @@ Zigbee runs through an **SLZB-06** network coordinator, a standalone networked d
 
 The system currently manages:
 
-- **1,897 entities** across 30 domains
-- **66 automations**
+- **1,991 entities** across 39 domains
+- **92 automations**
 - **20 defined areas** covering every room in the house
-- **884 sensors** (most of these are device telemetry, but a good chunk are custom)
+- **873 sensors** (most of these are device telemetry, but a good chunk are custom)
 
 ## Design Philosophy
 
@@ -109,6 +109,8 @@ The family room uses an **Everything Presence One mmWave sensor** (ESP32-based) 
 ## Water and Appliance Monitoring
 
 Water leak sensors cover the furnace room (AC condensation drain) and under the kitchen dishwasher.
+
+The furnace itself gets a dedicated monitor: a differential-pressure sensor across the filter feeds a filter-loading percentage and a replace-filter alert, calibrated against a real clean-vs-dirty-filter baseline instead of a calendar guess. See the [Furnace Filter & Status-LED Monitor](/projects/electronics/furnace-monitor/) project for the full build (still in progress: the LED fault-code decoder isn't wired up yet).
 
 A refrigerator door sensor monitors the left door, and if it's left ajar, the whole house flashes its lights. Hard to miss, which avoids an accidental great thaw by morning.
 
